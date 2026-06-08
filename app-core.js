@@ -1,4 +1,9 @@
 export const STORAGE_KEY = "mynote.notes.v1";
+export const THEME_STORAGE_KEY = "mynote.theme.v1";
+export const THEMES = Object.freeze({
+  LIGHT: "light",
+  DARK: "dark"
+});
 
 export function createNote(now = new Date()) {
   const timestamp = normalizeDate(now);
@@ -90,6 +95,22 @@ export function loadNotes(storage) {
 
 export function saveNotes(storage, notes) {
   storage.setItem(STORAGE_KEY, JSON.stringify(normalizeNotes(notes)));
+}
+
+export function normalizeTheme(value) {
+  return value === THEMES.DARK ? THEMES.DARK : THEMES.LIGHT;
+}
+
+export function getNextTheme(theme) {
+  return normalizeTheme(theme) === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK;
+}
+
+export function loadTheme(storage) {
+  return normalizeTheme(storage.getItem(THEME_STORAGE_KEY));
+}
+
+export function saveTheme(storage, theme) {
+  storage.setItem(THEME_STORAGE_KEY, normalizeTheme(theme));
 }
 
 function normalizeDate(value) {

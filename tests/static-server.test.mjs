@@ -16,9 +16,12 @@ describe("static server", () => {
 
       assert.match(html, /id="notesList"/);
       assert.match(html, /id="contentInput"/);
+      assert.match(html, /id="themeToggleButton"/);
       assert.match(html, /type="module" src="\.\/app\.js"/);
       assert.match(css, /\.app-shell/);
+      assert.match(css, /\[data-theme="dark"\]/);
       assert.match(js, /addEventListener\("click", addNote\)/);
+      assert.match(js, /addEventListener\("click", toggleTheme\)/);
     } finally {
       await close(server);
     }

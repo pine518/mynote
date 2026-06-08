@@ -2,13 +2,19 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  THEMES,
   createNote,
   deleteNote,
   filterNotes,
+  getNextTheme,
   getPreview,
+  loadTheme,
   loadNotes,
+  normalizeTheme,
   normalizeNotes,
   saveNotes,
+  saveTheme,
   updateNote
 } from "../app-core.js";
 
@@ -78,6 +84,19 @@ describe("note core", () => {
   it("creates readable previews", () => {
     assert.equal(getPreview("  第一行\n第二行  "), "第一行 第二行");
     assert.equal(getPreview(""), "暂无内容");
+  });
+
+  it("normalizes, toggles, and persists theme preference", () => {
+    const storage = createMemoryStorage();
+
+    assert.equal(normalizeTheme("unexpected"), THEMES.LIGHT);
+    assert.equal(getNextTheme(THEMES.LIGHT), THEMES.DARK);
+    assert.equal(getNextTheme(THEMES.DARK), THEMES.LIGHT);
+    assert.equal(loadTheme(storage), THEMES.LIGHT);
+
+    saveTheme(storage, THEMES.DARK);
+    assert.equal(storage.getItem(THEME_STORAGE_KEY), THEMES.DARK);
+    assert.equal(loadTheme(storage), THEMES.DARK);
   });
 });
 

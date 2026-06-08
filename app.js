@@ -3,9 +3,12 @@ import {
   deleteNote,
   filterNotes,
   formatNoteTime,
+  getNextTheme,
   getPreview,
+  loadTheme,
   loadNotes,
   saveNotes,
+  saveTheme,
   updateNote
 } from "./app-core.js";
 
@@ -15,6 +18,8 @@ const elements = {
   emptyNewNoteButton: document.querySelector("#emptyNewNoteButton"),
   searchInput: document.querySelector("#searchInput"),
   notesList: document.querySelector("#notesList"),
+  themeToggleButton: document.querySelector("#themeToggleButton"),
+  themeToggleLabel: document.querySelector("#themeToggleLabel"),
   emptyState: document.querySelector("#emptyState"),
   editorForm: document.querySelector("#editorForm"),
   savedStatus: document.querySelector("#savedStatus"),
@@ -26,6 +31,7 @@ const elements = {
 let notes = loadNotes(window.localStorage);
 let activeNoteId = notes[0]?.id ?? null;
 let saveTimer = null;
+let activeTheme = loadTheme(window.localStorage);
 
 if (notes.length === 0) {
   const firstNote = createNote();
@@ -41,6 +47,7 @@ render();
 elements.newNoteButton.addEventListener("click", addNote);
 elements.emptyNewNoteButton.addEventListener("click", addNote);
 elements.searchInput.addEventListener("input", renderList);
+elements.themeToggleButton.addEventListener("click", toggleTheme);
 elements.deleteNoteButton.addEventListener("click", removeActiveNote);
 elements.titleInput.addEventListener("input", handleEditorInput);
 elements.contentInput.addEventListener("input", handleEditorInput);
@@ -82,8 +89,23 @@ function handleEditorInput() {
 }
 
 function render() {
+  renderTheme();
   renderList();
   renderEditor();
+}
+
+function toggleTheme() {
+  activeTheme = getNextTheme(activeTheme);
+  saveTheme(window.localStorage, activeTheme);
+  renderTheme();
+}
+
+function renderTheme() {
+  const isDark = activeTheme === "dark";
+  document.documentElement.dataset.theme = activeTheme;
+  elements.themeToggleButton.setAttribute("aria-pressed", String(isDark));
+  elements.themeToggleButton.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+  elements.themeToggleLabel.textContent = isDark ? "深色模式" : "浅色模式";
 }
 
 function renderList() {
