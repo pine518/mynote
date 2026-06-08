@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyNote 笔记</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="笔记软件">
+      <aside class="notes-sidebar" aria-label="笔记列表">
+        <div class="sidebar-header">
+          <div>
+            <h1>MyNote</h1>
+            <p id="noteCount">0 条笔记</p>
+          </div>
+          <button id="newNoteButton" class="icon-button primary" type="button" aria-label="新建笔记" title="新建笔记">
+            +
+          </button>
+        </div>
+
+        <label class="search-box" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索标题或内容" autocomplete="off" />
+        </label>
+
+        <div id="notesList" class="notes-list" role="listbox" aria-label="笔记列表"></div>
+      </aside>
+
+      <section class="editor-panel" aria-label="笔记内容">
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-mark" aria-hidden="true">✎</div>
+          <h2>选择或新建一条笔记</h2>
+          <p>左侧用于管理笔记列表，右侧用于编辑当前笔记内容。</p>
+          <button id="emptyNewNoteButton" class="text-button" type="button">新建笔记</button>
+        </div>
+
+        <form id="editorForm" class="editor-form" autocomplete="off">
+          <header class="editor-toolbar">
+            <div>
+              <p class="editor-label">当前笔记</p>
+              <p id="savedStatus" class="saved-status">已保存</p>
+            </div>
+            <button id="deleteNoteButton" class="text-button danger" type="button">删除</button>
+          </header>
+
+          <input id="titleInput" class="title-input" type="text" placeholder="无标题笔记" aria-label="笔记标题" />
+          <textarea id="contentInput" class="content-input" placeholder="开始记录想法、任务或会议纪要..." aria-label="笔记内容"></textarea>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
