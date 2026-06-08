@@ -1,35 +1,58 @@
 # MyNote
 
-一个轻量的本地笔记软件，使用原生 HTML、CSS、JavaScript 实现。
+MyNote 是一个本地离线笔记桌面客户端，使用 Electron + React + TypeScript 构建。
 
 ## 功能
 
-- 左侧笔记列表，右侧笔记内容编辑区
-- 新建、编辑、删除笔记
-- 按标题或内容搜索笔记
-- 使用 `localStorage` 自动保存本地数据
-- 移动端自动切换为上下布局
+- 左侧笔记列表，右侧笔记标题和内容编辑区。
+- 新建、编辑、删除笔记。
+- 按标题或内容搜索笔记。
+- 使用 `localStorage` 自动保存本地数据。
+- 支持浅色和深色主题切换。
 
-## 运行
+## 开发运行
 
-直接在浏览器打开 `index.html` 即可使用。
+安装依赖：
 
-## 测试
+```powershell
+npm.cmd install
+```
+
+启动渲染层开发服务器：
+
+```powershell
+npm.cmd run dev
+```
+
+启动 Electron 开发窗口：
+
+```powershell
+npm.cmd run electron:dev
+```
+
+## 测试与构建
 
 ```powershell
 npm.cmd test
+npm.cmd run build
+npm.cmd run test:e2e
+npm.cmd run dist
 ```
 
-当前测试覆盖笔记创建、标准化、更新、删除、搜索、预览文本、存储读写。
+- `test` 覆盖核心笔记逻辑和 React 组件交互。
+- `build` 执行 TypeScript 检查、Vite 生产构建和 Electron 主进程构建。
+- `test:e2e` 启动真实 Electron 应用，验证新建、编辑、搜索、主题切换和删除流程。
+- `dist` 生成 Windows 目录包，输出到 `release/`。
 
 ## 复用性与可测试性
 
-- `app-core.js` 不依赖 DOM，可复用到其他前端框架或后续后端同步逻辑。
-- `app.js` 只负责页面事件、渲染和本地存储适配。
-- 测试基于 Node 内置测试框架，不需要额外依赖。
+- `src/core/notes.ts` 不依赖 React、DOM 或 Electron，可复用到其他前端或后续数据同步模块。
+- `src/App.tsx` 只负责界面状态、事件和本地存储适配。
+- 测试分为核心单元测试、React 组件测试和 Electron E2E 测试，避免只依赖手工验证。
 
-## 风险提示
+## 数据与风险
 
-- 数据保存在当前浏览器的 `localStorage`，清理浏览器数据会导致笔记丢失。
-- 当前版本是单机离线应用，暂不支持账号、云同步和多设备冲突处理。
-- 主题偏好同样保存在 `localStorage`，用户可通过左下角主题切换按钮在浅色模式和深色模式间切换。
+- v1 继续使用渲染进程 `localStorage` 保存数据，符合原网页应用行为。
+- 清理应用存储数据会导致笔记和主题偏好丢失。
+- 当前版本不包含账号、云同步、跨设备冲突处理、文件导入导出。
+- Windows 打包可能受网络、文件锁、杀毒软件或签名策略影响；失败时先确认 `release/` 写入权限和 Electron Builder 下载源。

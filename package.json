@@ -2,9 +2,56 @@
   "name": "mynote",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
+  "author": "MyNote Contributors",
+  "description": "MyNote desktop note client built with Electron, React, and TypeScript.",
+  "main": "dist-electron/main.js",
   "scripts": {
-    "serve": "node scripts/static-server.mjs",
-    "test": "node --test"
+    "dev": "vite --host 127.0.0.1",
+    "electron:dev": "npm.cmd run build:electron && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "build": "npm.cmd run typecheck && npm.cmd run build:renderer && npm.cmd run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "npm.cmd run build && playwright test",
+    "dist": "npm.cmd run build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.6.0",
+    "@playwright/test": "^1.52.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "cross-env": "^7.0.3",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.2"
+  },
+  "build": {
+    "appId": "com.local.mynote",
+    "productName": "MyNote",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ]
+    }
   }
 }
