@@ -10,7 +10,7 @@
 
 ## Reuse
 
-- Reference the SVG from renderer code as `/brand/mynote-logo.svg`.
+- Reference the SVG through Vite base-aware paths: `%BASE_URL%brand/mynote-logo.svg` in HTML or ``${import.meta.env.BASE_URL}brand/mynote-logo.svg`` in renderer code.
 - Keep the square `512 x 512` viewBox when exporting raster icons.
 - Keep this SVG self-contained with no remote images, fonts, or external stylesheets.
 - Prefer a minimum rendered size of `24 x 24` for interface usage.
@@ -18,10 +18,11 @@
 ## Validation
 
 - XML validity can be checked with `node` or an SVG-aware editor.
-- `tests/brand-assets.test.ts` validates accessible metadata, the stable viewBox, and no external image references.
+- `tests/brand-assets.test.ts` validates accessible metadata, the stable viewBox, no external image references, and no hard-coded root-absolute Logo path.
 - Visual QA should verify readability on light and dark backgrounds.
 
 ## Risks
 
 - Electron Builder on Windows usually requires `.ico` for installer/window icons, so this SVG is the source asset rather than a complete packaging icon by itself.
+- In Electron packaged builds, root-absolute paths like `/brand/mynote-logo.svg` point to the filesystem root and will not load from `dist/brand`; keep paths base-aware.
 - Some old renderers have partial SVG filter support; if a target looks flat, export a PNG from the SVG for that target.

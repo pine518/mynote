@@ -18,6 +18,7 @@ import {
 
 const WELCOME_TITLE = "欢迎使用 MyNote";
 const WELCOME_CONTENT = "# 欢迎使用 MyNote\n\n在右侧编辑内容，左侧会自动保存并展示笔记列表。\n\n- 支持 Markdown 编辑\n- 支持预览渲染\n- 支持浅色和深色主题";
+const BRAND_LOGO_SRC = `${import.meta.env.BASE_URL}brand/mynote-logo.svg`;
 
 export function App() {
   const [notes, setNotes] = useState<Note[]>(() => {
@@ -106,7 +107,7 @@ export function App() {
       <aside className="notes-sidebar" aria-label="笔记列表">
         <div className="sidebar-header">
           <div className="brand-lockup">
-            <img className="brand-logo" src="/brand/mynote-logo.svg" alt="" aria-hidden="true" />
+            <img className="brand-logo" src={BRAND_LOGO_SRC} alt="" aria-hidden="true" />
             <div>
               <h1>MyNote</h1>
               <p data-testid="note-count">{notes.length} 条笔记</p>

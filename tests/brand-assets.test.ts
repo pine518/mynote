@@ -12,4 +12,14 @@ describe("brand assets", () => {
     expect(logo).not.toMatch(/<image\b/i);
     expect(logo).not.toMatch(/\b(?:href|xlink:href)=/i);
   });
+
+  it("uses base-aware logo paths for Electron file builds", () => {
+    const appSource = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
+    const htmlSource = readFileSync(join(process.cwd(), "index.html"), "utf8");
+
+    expect(appSource).toContain("import.meta.env.BASE_URL");
+    expect(htmlSource).toContain("%BASE_URL%brand/mynote-logo.svg");
+    expect(appSource).not.toContain('src="/brand/mynote-logo.svg"');
+    expect(htmlSource).not.toContain('href="/brand/mynote-logo.svg"');
+  });
 });
