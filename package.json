@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "npm.cmd run build && playwright test",
-    "dist": "npm.cmd run build && electron-builder --win --dir"
+    "dist": "npm.cmd run build && electron-builder --win --dir",
+    "dist:cn": "cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ npm.cmd run dist"
   },
   "dependencies": {
     "react": "^19.1.0",
