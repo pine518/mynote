@@ -9,29 +9,48 @@ describe("App", () => {
     document.documentElement.removeAttribute("data-theme");
   });
 
-  it("renders the default welcome note and saves edits", async () => {
+  it("renders the default welcome note and saves Markdown edits", async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getByRole("heading", { name: "MyNote" })).toBeInTheDocument();
     expect(screen.getByDisplayValue("欢迎使用 MyNote")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "编辑模式" })).toHaveAttribute("aria-pressed", "true");
 
     await user.clear(screen.getByLabelText("笔记标题"));
     await user.type(screen.getByLabelText("笔记标题"), "项目计划");
-    await user.type(screen.getByLabelText("笔记内容"), "桌面客户端迁移");
+    await user.clear(screen.getByLabelText("笔记内容"));
+    await user.type(screen.getByLabelText("笔记内容"), "# 标题\n\n**重点** 内容");
 
     expect(screen.getByRole("option", { name: /项目计划/ })).toBeInTheDocument();
-    expect(window.localStorage.getItem("mynote.notes.v1")).toContain("桌面客户端迁移");
+    expect(window.localStorage.getItem("mynote.notes.v1")).toContain("**重点** 内容");
   });
 
-  it("creates notes, filters by content, and deletes the active note", async () => {
+  it("switches between Markdown edit and preview modes", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.clear(screen.getByLabelText("笔记内容"));
+    await user.type(screen.getByLabelText("笔记内容"), "# 一级标题\n\n- 任务 A\n- 任务 B");
+    await user.click(screen.getByRole("button", { name: "预览模式" }));
+
+    expect(screen.getByRole("button", { name: "预览模式" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "一级标题", level: 1 })).toBeInTheDocument();
+    expect(screen.getByText("任务 A")).toBeInTheDocument();
+    expect(screen.queryByLabelText("笔记内容")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "编辑模式" }));
+    expect(screen.getByLabelText("笔记内容")).toHaveValue("# 一级标题\n\n- 任务 A\n- 任务 B");
+  });
+
+  it("creates notes, filters by Markdown content, and deletes the active note", async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(screen.getByRole("button", { name: "新建笔记" }));
     await user.clear(screen.getByLabelText("笔记标题"));
     await user.type(screen.getByLabelText("笔记标题"), "会议纪要");
-    await user.type(screen.getByLabelText("笔记内容"), "预算审批");
+    await user.type(screen.getByLabelText("笔记内容"), "## 预算审批");
 
     expect(screen.getByTestId("note-count")).toHaveTextContent("2 条笔记");
 
@@ -58,6 +77,7 @@ describe("App", () => {
 
     await user.click(within(emptyState as HTMLElement).getByRole("button", { name: "新建笔记" }));
     expect(screen.getByDisplayValue("无标题笔记")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "编辑模式" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("toggles and persists theme", async () => {

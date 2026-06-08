@@ -279,6 +279,12 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .editor-label {
   margin-top: 0;
   font-weight: 700;
@@ -305,6 +311,32 @@ button {
   color: var(--danger);
 }
 
+.mode-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+.mode-button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mode-button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(24, 34, 58, 0.12);
+}
+
 .title-input {
   width: 100%;
   padding: 24px 28px 12px;
@@ -329,6 +361,177 @@ button {
   color: var(--content-text);
   font-size: 16px;
   line-height: 1.75;
+}
+
+.markdown-editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.markdown-highlight,
+.markdown-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.markdown-highlight {
+  pointer-events: none;
+  padding: 12px 28px 28px;
+  color: var(--content-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.markdown-highlight code {
+  font: inherit;
+}
+
+.markdown-textarea {
+  min-height: 0;
+  color: transparent;
+  caret-color: var(--text);
+  -webkit-text-fill-color: transparent;
+}
+
+.markdown-textarea::selection {
+  background: rgba(37, 99, 235, 0.24);
+}
+
+.markdown-textarea::placeholder {
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+}
+
+.md-line {
+  min-height: 1.75em;
+}
+
+.md-syntax {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.md-inline-code {
+  color: #b54708;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.95em;
+}
+
+.md-emphasis {
+  color: #7f56d9;
+  font-weight: 750;
+}
+
+.md-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-preview {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 28px 28px;
+  overflow: auto;
+  color: var(--content-text);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.markdown-preview > :first-child {
+  margin-top: 0;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3 {
+  margin: 1.2em 0 0.45em;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.markdown-preview h1 {
+  font-size: 28px;
+}
+
+.markdown-preview h2 {
+  font-size: 22px;
+}
+
+.markdown-preview h3 {
+  font-size: 18px;
+}
+
+.markdown-preview p,
+.markdown-preview ul,
+.markdown-preview ol,
+.markdown-preview blockquote,
+.markdown-preview pre,
+.markdown-preview table {
+  margin: 0 0 14px;
+}
+
+.markdown-preview a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.markdown-preview code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.markdown-preview pre {
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+.markdown-preview pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.markdown-preview blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--accent-border);
+  color: var(--muted);
+}
+
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.markdown-preview th {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.markdown-empty {
+  color: var(--muted);
 }
 
 .empty-state {
@@ -404,6 +607,21 @@ button {
   .editor-toolbar {
     min-height: 64px;
     padding: 14px 16px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .editor-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mode-switch {
+    flex: 1;
+  }
+
+  .mode-button {
+    flex: 1;
   }
 
   .title-input {
@@ -412,6 +630,12 @@ button {
   }
 
   .content-input {
+    padding: 10px 18px 22px;
+    font-size: 15px;
+  }
+
+  .markdown-highlight,
+  .markdown-preview {
     padding: 10px 18px 22px;
     font-size: 15px;
   }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { MarkdownEditor, MarkdownMode } from "./components/MarkdownEditor";
 import {
   Note,
   ThemeMode,
@@ -16,7 +17,7 @@ import {
 } from "./core/notes";
 
 const WELCOME_TITLE = "欢迎使用 MyNote";
-const WELCOME_CONTENT = "在右侧编辑内容，左侧会自动保存并展示笔记列表。";
+const WELCOME_CONTENT = "# 欢迎使用 MyNote\n\n在右侧编辑内容，左侧会自动保存并展示笔记列表。\n\n- 支持 Markdown 编辑\n- 支持预览渲染\n- 支持浅色和深色主题";
 
 export function App() {
   const [notes, setNotes] = useState<Note[]>(() => {
@@ -37,6 +38,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTheme, setActiveTheme] = useState<ThemeMode>(() => loadTheme(window.localStorage));
   const [savedFlash, setSavedFlash] = useState(false);
+  const [markdownMode, setMarkdownMode] = useState<MarkdownMode>("edit");
 
   const activeNote = notes.find((note) => note.id === activeNoteId) ?? null;
   const visibleNotes = useMemo(() => filterNotes(notes, searchQuery), [notes, searchQuery]);
@@ -64,6 +66,7 @@ export function App() {
     setNotes((current) => [note, ...current]);
     setActiveNoteId(note.id);
     setSearchQuery("");
+    setMarkdownMode("edit");
   }
 
   function handleUpdateActiveNote(patch: Partial<Pick<Note, "title" | "content">>) {
@@ -179,9 +182,29 @@ export function App() {
                   {savedStatus}
                 </p>
               </div>
-              <button className="text-button danger" type="button" onClick={handleDeleteActiveNote}>
-                删除
-              </button>
+              <div className="editor-actions">
+                <div className="mode-switch" aria-label="Markdown 模式">
+                  <button
+                    className="mode-button"
+                    type="button"
+                    aria-pressed={markdownMode === "edit"}
+                    onClick={() => setMarkdownMode("edit")}
+                  >
+                    编辑模式
+                  </button>
+                  <button
+                    className="mode-button"
+                    type="button"
+                    aria-pressed={markdownMode === "preview"}
+                    onClick={() => setMarkdownMode("preview")}
+                  >
+                    预览模式
+                  </button>
+                </div>
+                <button className="text-button danger" type="button" onClick={handleDeleteActiveNote}>
+                  删除
+                </button>
+              </div>
             </header>
 
             <input
@@ -192,12 +215,10 @@ export function App() {
               value={activeNote.title}
               onChange={(event) => handleUpdateActiveNote({ title: event.target.value, content: activeNote.content })}
             />
-            <textarea
-              className="content-input"
-              placeholder="开始记录想法、任务或会议纪要..."
-              aria-label="笔记内容"
+            <MarkdownEditor
+              mode={markdownMode}
               value={activeNote.content}
-              onChange={(event) => handleUpdateActiveNote({ title: activeNote.title, content: event.target.value })}
+              onChange={(content) => handleUpdateActiveNote({ title: activeNote.title, content })}
             />
           </form>
         )}
