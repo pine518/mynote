@@ -99,6 +99,20 @@ button {
   padding: 22px 20px 14px;
 }
 
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.brand-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
 .sidebar-header h1 {
   margin: 0;
   font-size: 24px;

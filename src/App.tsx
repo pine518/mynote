@@ -105,9 +105,12 @@ export function App() {
     <main className="app-shell" aria-label="笔记软件">
       <aside className="notes-sidebar" aria-label="笔记列表">
         <div className="sidebar-header">
-          <div>
-            <h1>MyNote</h1>
-            <p data-testid="note-count">{notes.length} 条笔记</p>
+          <div className="brand-lockup">
+            <img className="brand-logo" src="/brand/mynote-logo.svg" alt="" aria-hidden="true" />
+            <div>
+              <h1>MyNote</h1>
+              <p data-testid="note-count">{notes.length} 条笔记</p>
+            </div>
           </div>
           <button className="icon-button primary" type="button" aria-label="新建笔记" title="新建笔记" onClick={handleAddNote}>
             +
