@@ -23,6 +23,8 @@ test("desktop app supports core Markdown note workflow", async () => {
     await page.getByRole("button", { name: "新建笔记" }).click();
     await page.getByLabel("笔记标题").fill("桌面 Markdown 测试");
     await page.getByLabel("笔记内容").fill("# 桌面预览\n\n- Electron 正常\n- Markdown 正常");
+    await expect(page.locator(".markdown-highlight")).toContainText("Markdown 正常");
+    await expect(page.locator(".markdown-textarea")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 
     await expect(page.getByRole("option", { name: /桌面 Markdown 测试/ })).toBeVisible();
     await page.getByRole("button", { name: "预览模式" }).click();

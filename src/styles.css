@@ -396,6 +396,7 @@ button {
 }
 
 .markdown-highlight {
+  z-index: 0;
   pointer-events: none;
   padding: 12px 28px 28px;
   color: var(--content-text);
@@ -409,7 +410,9 @@ button {
 }
 
 .markdown-textarea {
+  z-index: 1;
   min-height: 0;
+  background: transparent;
   color: transparent;
   caret-color: var(--text);
   -webkit-text-fill-color: transparent;
